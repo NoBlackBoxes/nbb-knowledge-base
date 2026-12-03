@@ -1,0 +1,9 @@
+# Bonsai demos are run on Windows. Batch files keep CRLF line endings so
+# cmd.exe parses them reliably, wherever the repository is checked out.
+docs/demos/bonsai/** text=auto
+docs/demos/bonsai/**/*.cmd text eol=crlf
+docs/demos/bonsai/**/*.ps1 text
+docs/demos/bonsai/**/*.bonsai text
+docs/demos/bonsai/**/*.cs text
+docs/demos/bonsai/**/*.csproj text
+docs/demos/bonsai/**/*.config text

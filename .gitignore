@@ -11,4 +11,26 @@ __pycache__/
 # Local tool cache
 .cache/
 
+# Bonsai demos: .bonsai/Setup.cmd and Setup-Gpu.ps1 install the editor,
+# packages and native runtimes locally, and export_onnx.py exports the model
+# locally. None of these belong in the repository.
+docs/demos/bonsai/**/.bonsai/Bonsai.exe*
+docs/demos/bonsai/**/.bonsai/Bonsai32.exe
+docs/demos/bonsai/**/.bonsai/Packages/
+docs/demos/bonsai/**/.bonsai/Settings/
+docs/demos/bonsai/**/.bonsai/temp*
+docs/demos/bonsai/**/lib/
+docs/demos/bonsai/**/models/
+docs/demos/bonsai/**/bin/
+docs/demos/bonsai/**/obj/
+docs/demos/bonsai/**/.vs/
+docs/demos/bonsai/**/*.layout
+docs/demos/bonsai/**/*.dll
+docs/demos/bonsai/**/*.onnx
+docs/demos/bonsai/**/*.pt
+# Data recorded while testing workflows
+docs/demos/bonsai/**/*.avi
+docs/demos/bonsai/**/*.wav
+docs/demos/bonsai/**/*.csv
+
 AGENTS.md

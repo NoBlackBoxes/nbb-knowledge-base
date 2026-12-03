@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WorkflowBuilder Version="2.9.1"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xmlns:gl="clr-namespace:Bonsai.Shaders;assembly=Bonsai.Shaders"
+                 xmlns:res="clr-namespace:Bonsai.Resources;assembly=Bonsai.System"
+                 xmlns:rx="clr-namespace:Bonsai.Reactive;assembly=Bonsai.Core"
+                 xmlns:scr="clr-namespace:Bonsai.Scripting.Expressions;assembly=Bonsai.Scripting.Expressions"
+                 xmlns:p1="clr-namespace:;assembly=Extensions"
+                 xmlns="https://bonsai-rx.org/2018/workflow">
+  <Workflow>
+    <Nodes>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="gl:CreateWindow">
+          <gl:Width>1280</gl:Width>
+          <gl:Height>720</gl:Height>
+          <gl:Title>living canvas: dots self test</gl:Title>
+          <gl:ClearColor>Black</gl:ClearColor>
+          <gl:Location>
+            <gl:X>50</gl:X>
+            <gl:Y>50</gl:Y>
+          </gl:Location>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="gl:MeshResources">
+          <gl:Meshes>
+            <gl:MeshConfiguration>
+              <gl:Name>DotMesh</gl:Name>
+            </gl:MeshConfiguration>
+          </gl:Meshes>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="gl:ShaderResources">
+          <gl:Shaders>
+            <gl:ShaderConfiguration xsi:type="gl:Material">
+              <gl:Name>Dots</gl:Name>
+              <gl:RenderState>
+                <gl:StateConfiguration xsi:type="gl:EnableState">
+                  <gl:Capability>Blend</gl:Capability>
+                </gl:StateConfiguration>
+                <gl:StateConfiguration xsi:type="gl:BlendFunctionState">
+                  <gl:SourceFactor>SrcAlpha</gl:SourceFactor>
+                  <gl:DestinationFactor>One</gl:DestinationFactor>
+                </gl:StateConfiguration>
+                <gl:StateConfiguration xsi:type="gl:EnableState">
+                  <gl:Capability>ProgramPointSize</gl:Capability>
+                </gl:StateConfiguration>
+                <gl:StateConfiguration xsi:type="gl:EnableState">
+                  <gl:Capability>PointSprite</gl:Capability>
+                </gl:StateConfiguration>
+              </gl:RenderState>
+              <gl:ShaderUniforms />
+              <gl:BufferBindings />
+              <gl:FramebufferAttachments />
+              <gl:VertexShader>shaders\dots.vert</gl:VertexShader>
+              <gl:FragmentShader>shaders\dots.frag</gl:FragmentShader>
+            </gl:ShaderConfiguration>
+          </gl:Shaders>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="res:LoadResources" />
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="gl:RenderFrame" />
+      </Expression>
+      <Expression xsi:type="rx:PublishSubject">
+        <Name>Render</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>Render</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="gl:DrawMesh">
+          <gl:ShaderName>Dots</gl:ShaderName>
+          <gl:MeshName>DotMesh</gl:MeshName>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>Render</Name>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>EventArgs.Time</Selector>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Accumulate" />
+      </Expression>
+      <Expression xsi:type="scr:ExpressionTransform">
+        <scr:Expression>single(it)</scr:Expression>
+      </Expression>
+      <Expression xsi:type="rx:PublishSubject">
+        <Name>Time</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>Time</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p1:TestSweep" />
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p1:DotField">
+          <p1:BodyParts>left_wrist,right_wrist</p1:BodyParts>
+          <p1:Columns>160</p1:Columns>
+          <p1:Rows>90</p1:Rows>
+          <p1:Stiffness>30</p1:Stiffness>
+          <p1:Damping>2</p1:Damping>
+          <p1:PushRadius>0.10</p1:PushRadius>
+          <p1:PushStrength>2</p1:PushStrength>
+          <p1:Aspect>1.7778</p1:Aspect>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="gl:UpdateVertexBuffer">
+          <gl:MeshName>DotMesh</gl:MeshName>
+          <gl:DrawMode>Points</gl:DrawMode>
+          <gl:Usage>DynamicDraw</gl:Usage>
+          <gl:VertexAttributes>
+            <gl:VertexAttributeMapping>
+              <gl:Size>4</gl:Size>
+              <gl:Normalized>false</gl:Normalized>
+              <gl:Type>Float</gl:Type>
+            </gl:VertexAttributeMapping>
+          </gl:VertexAttributes>
+        </Combinator>
+      </Expression>
+    </Nodes>
+    <Edges>
+      <Edge From="0" To="1" Label="Source1" />
+      <Edge From="1" To="2" Label="Source1" />
+      <Edge From="2" To="3" Label="Source1" />
+      <Edge From="4" To="5" Label="Source1" />
+      <Edge From="6" To="7" Label="Source1" />
+      <Edge From="8" To="9" Label="Source1" />
+      <Edge From="9" To="10" Label="Source1" />
+      <Edge From="10" To="11" Label="Source1" />
+      <Edge From="11" To="12" Label="Source1" />
+      <Edge From="13" To="14" Label="Source1" />
+      <Edge From="14" To="15" Label="Source1" />
+      <Edge From="15" To="16" Label="Source1" />
+    </Edges>
+  </Workflow>
+</WorkflowBuilder>
+
+
